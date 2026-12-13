@@ -1,11 +1,25 @@
 {
   "name": "rtovar-skills",
-  "version": "0.1.0",
-  "description": "Ricardo Tovar's agent skills: tend-skills audits, restructures and trims the skills you already have.",
-  "author": { "name": "Ricardo Tovar", "url": "https://github.com/rtovardev" },
+  "version": "0.2.0",
+  "description": "Agree on long work, hand it to an agent until it is done, and keep your skill set small.",
+  "author": {
+    "name": "Ricardo Tovar",
+    "url": "https://github.com/rtovardev"
+  },
   "homepage": "https://github.com/rtovardev/skills",
   "repository": "https://github.com/rtovardev/skills",
   "license": "MIT",
-  "keywords": ["skills", "audit", "productivity"],
-  "skills": ["./skills/productivity/tend-skills"]
+  "keywords": [
+    "skills",
+    "productivity",
+    "brief",
+    "audit"
+  ],
+  "skills": [
+    "./skills/engineering/mention-issues-and-prs",
+    "./skills/productivity/align",
+    "./skills/productivity/finish",
+    "./skills/productivity/recap-session",
+    "./skills/productivity/tend-skills"
+  ]
 }

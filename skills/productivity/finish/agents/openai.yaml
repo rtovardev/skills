@@ -1,0 +1,5 @@
+interface:
+  display_name: "Finish"
+  short_description: "Work through an agreed brief until it is done"
+policy:
+  allow_implicit_invocation: false
