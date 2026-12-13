@@ -1,0 +1,5 @@
+interface:
+  display_name: "Tend Skills"
+  short_description: "Audit, reorganise and grow your agent skills"
+policy:
+  allow_implicit_invocation: false

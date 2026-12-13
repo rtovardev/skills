@@ -1,0 +1,11 @@
+{
+  "name": "rtovar-skills",
+  "version": "0.1.0",
+  "description": "Ricardo Tovar's agent skills: tend-skills audits, restructures and trims the skills you already have.",
+  "author": { "name": "Ricardo Tovar", "url": "https://github.com/rtovardev" },
+  "homepage": "https://github.com/rtovardev/skills",
+  "repository": "https://github.com/rtovardev/skills",
+  "license": "MIT",
+  "keywords": ["skills", "audit", "productivity"],
+  "skills": ["./skills/productivity/tend-skills"]
+}

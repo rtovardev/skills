@@ -1,0 +1,15 @@
+{
+  "name": "rtovar",
+  "owner": { "name": "Ricardo Tovar", "url": "https://github.com/rtovardev" },
+  "description": "Ricardo Tovar's agent skills, as an installable plugin.",
+  "plugins": [
+    {
+      "name": "rtovar-skills",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "Audit, restructure and trim the agent skills you already have.",
+      "category": "productivity",
+      "keywords": ["skills", "audit", "productivity"]
+    }
+  ]
+}
