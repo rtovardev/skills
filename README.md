@@ -10,7 +10,7 @@
 
 # Skills For Real Work
 
-[![skills.sh](https://skills.sh/b/rtovardev/skills)](https://skills.sh/rtovardev/skills)
+[![skills.sh](https://img.shields.io/badge/skills.sh-rtovardev%2Fskills-0A1628)](https://skills.sh/rtovardev/skills)
 
 The agent skills I use every day to hand real work to an agent, and to keep my skill set small.
 
