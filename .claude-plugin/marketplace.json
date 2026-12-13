@@ -6,10 +6,10 @@
     {
       "name": "rtovar-skills",
       "source": "./",
-      "version": "0.1.0",
-      "description": "Audit, restructure and trim the agent skills you already have.",
+      "version": "0.2.0",
+      "description": "Agree on long work, hand it to an agent until it is done, and keep your skill set small.",
       "category": "productivity",
-      "keywords": ["skills", "audit", "productivity"]
+      "keywords": ["skills", "productivity", "brief", "audit"]
     }
   ]
 }

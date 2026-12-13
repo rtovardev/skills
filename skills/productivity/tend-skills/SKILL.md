@@ -9,7 +9,7 @@ argument-hint: "A repo or skills folder, or nothing for your whole setup"
 
 Treat a skill set as a **garden**: it grows from real work, and it needs pruning as much as planting. Each run goes **scope → audit → look outside → align → propose → apply**. Everything before *apply* is read-only.
 
-[SKILL-SET.md](SKILL-SET.md) defines a healthy set: folders, invocation, descriptions and retirement. Read it before step 2.
+[SKILL-SET.md](SKILL-SET.md) is the standard every set is held to: folders, invocation, descriptions and retirement. Read it before step 2.
 
 ## 1. Agree on the scope
 
@@ -49,9 +49,8 @@ Then read every skill body and the user's prompts, with one subagent per source 
 
 ## 3. Look outside
 
-Compare the set with what other people already solved. Search with general words such as "meeting notes": client names, private text and project names stay on this machine.
+Find what other people already solved. Search with general words such as "meeting notes": client names, private text and project names stay on this machine.
 
-- **Structure**: read the tree, the router and the invocation choices of [mattpocock/skills](https://github.com/mattpocock/skills), plus any other set the user admires. Note where this set is harder to navigate, and why.
 - **Gaps**: for each workflow without a skill, and each skill that is weak or oversized, search [skills.sh](https://skills.sh/):
 
 ```sh

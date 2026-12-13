@@ -1,6 +1,6 @@
 # A healthy skill set
 
-The structure follows [mattpocock/skills](https://github.com/mattpocock/skills), which is worth reading as a worked example.
+The structure is the one of [mattpocock/skills](https://github.com/mattpocock/skills). It is settled here, so a run applies it and spends no time comparing structures.
 
 ## Folders
 
