@@ -1,7 +1,7 @@
 {
   "name": "rtovar-skills",
-  "version": "0.2.0",
-  "description": "Agree on long work, hand it to an agent until it is done, and keep your skill set small.",
+  "version": "0.3.0",
+  "description": "Agent skills beyond code: align long tasks, run them to done, recap sessions, and prune your skill set.",
   "author": {
     "name": "Ricardo Tovar",
     "url": "https://github.com/rtovardev"
@@ -16,7 +16,6 @@
     "audit"
   ],
   "skills": [
-    "./skills/engineering/mention-issues-and-prs",
     "./skills/productivity/align",
     "./skills/productivity/finish",
     "./skills/productivity/recap-session",
