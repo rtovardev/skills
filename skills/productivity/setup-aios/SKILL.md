@@ -58,7 +58,7 @@ Say in a few lines what was built, then give the next step that fits:
 - **Use it today**: put real material in `sources/` and ask for something about it.
 - **Remember**: say "document this" when something is worth keeping (`document-work`).
 - **The weekly task** from answer 6: offer to write it as their first skill, in `.agents/skills/`. Claude Code reads `.claude/skills/`, so link that folder to it.
-- **Apps** from answer 7: connect one, with the connector the agent already offers, and test it with a read. Keys go in the connector or an environment variable.
+- **Apps** from answer 7: the user connects them, one at a time and read-only first, with the connector their agent already offers. Keys stay in the connector.
 - **Once a month**: `/tend-aios` for the memory and `/tend-skills` for the skills.
 
-Name any of those skills that is missing and give the command: `npx skills@latest add rtovardev/skills`.
+If one of those skills is missing, say which; the README of this set explains how to install it.
