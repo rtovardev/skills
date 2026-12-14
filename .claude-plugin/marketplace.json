@@ -6,7 +6,7 @@
     {
       "name": "rtovar-skills",
       "source": "./",
-      "version": "0.4.1",
+      "version": "0.4.2",
       "description": "Agent skills beyond code: set up your personal AI operating system, align long tasks, run them to done, and keep what you learned.",
       "category": "productivity",
       "keywords": ["skills", "productivity", "brief", "audit"]

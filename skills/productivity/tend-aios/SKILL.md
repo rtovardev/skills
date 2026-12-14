@@ -13,6 +13,8 @@ Everything before step 4 is read-only.
 
 ## 1. Measure
 
+Search first for credentials by pattern (keys, tokens, passwords), printing file names only (`grep -rlE`). Leave those files out of every reading and report them right away by path: the user has to revoke the credential, because Git still holds it after the file is gone.
+
 Read `AGENTS.md` and the index, and work from the rules they set. If there is no context or memory yet, point to `/setup-aios` and stop.
 
 Count pages and words per folder, and the words that load in every session. Use Git to see what changed since the last review (the last commit that starts with `tend:`); on a first run, read everything, with one subagent per folder when it does not fit in one reading.
@@ -27,11 +29,11 @@ Count pages and words per folder, and the words that load in every session. Use 
 | **Orphan** | The index does not reach the page |
 | **Dead weight** | Nobody would miss it: logs, copies, retired work, generated files, what Git already keeps |
 | **Heavy start** | `AGENTS.md` or the index holds detail that belongs in a page |
-| **Exposed** | Credentials, or private data of other people |
+| **Exposed** | Private data of other people, and the files step 1 reported |
 
 Check each one against the real file, link or repo. When two pages disagree, the newest one with a source wins; without a source, it is a question for the user.
 
-**Done when** every page was checked and every problem has its path and evidence. Report a credential right away, by path and without its value: the user has to revoke it, because Git still holds it after the file is gone.
+**Done when** every page was checked and every problem has its path and evidence.
 
 ## 3. Propose
 
