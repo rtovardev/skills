@@ -1,4 +1,4 @@
-# <Name>'s AIOS
+# <Name>'s Personal Wiki
 
 ## Who I am
 
