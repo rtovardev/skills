@@ -6,8 +6,8 @@
     {
       "name": "rtovar-skills",
       "source": "./",
-      "version": "0.2.0",
-      "description": "Agree on long work, hand it to an agent until it is done, and keep your skill set small.",
+      "version": "0.3.0",
+      "description": "Agent skills beyond code: align long tasks, run them to done, recap sessions, and prune your skill set.",
       "category": "productivity",
       "keywords": ["skills", "productivity", "brief", "audit"]
     }
