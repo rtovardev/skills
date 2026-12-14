@@ -14,7 +14,7 @@ An **AIOS** is one folder of plain text with three layers: context (`AGENTS.md`)
 Read what the folder has: `AGENTS.md`, `CLAUDE.md`, notes, skills, Git. Then pick the case:
 
 - **Empty folder**: build everything.
-- **Folder in use**: keep its names and structure, and add only the missing layers.
+- **Folder in use**: every file that exists stays as it is. Create the missing files, and show each line you want to add to an existing one before adding it.
 - **Code project**: an AIOS is about a person, so offer a new folder beside it.
 
 Tell the user in three lines what you found, what you will build, and that you will ask up to seven questions.
@@ -35,13 +35,13 @@ One question per message. Skip what the files already answer; ask once more when
 
 ## 3. Build
 
-Show the folder tree you are about to write and wait for a yes. Then:
+Show the folder tree you are about to write, marking what is new and what you would edit, and wait for a yes. In a folder in use, each step below applies only to what is missing. Then:
 
 1. Write `AGENTS.md` from [templates/AGENTS.md](templates/AGENTS.md), with their words and without placeholders or empty sections. Keep it under one screen: it loads in every session.
 2. Write `CLAUDE.md` with the single line `@AGENTS.md`.
 3. Write `memory/index.md` from [templates/index.md](templates/index.md), and the first page, `memory/profile.md`, with goals and answers 6 and 7.
 4. Create `sources/` and one folder per area from answer 3, named as the user calls it. Give each a one-line `README.md` that says what goes there, so Git keeps it.
-5. Run `git init` if there is no repo, write a `.gitignore` that covers `.env*` and keys, and commit.
+5. Run `git init` if there is no repo, and make sure `.gitignore` covers `.env*` and keys. Commit only the files you wrote; work that was already pending stays out of it.
 
 Offer a backup on GitHub. The repo is **private**, and it is created only after a yes.
 

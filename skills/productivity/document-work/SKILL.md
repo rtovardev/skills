@@ -19,6 +19,8 @@ None of them? Show the note in the conversation and offer to save it as one file
 
 Facts about a project live in that project's repo. Facts about the person live in their own memory.
 
+If the repo is public, or you cannot tell, show the note and wait for a yes before writing it: plans, prices and opinions may be private even when they are the user's own.
+
 ## 2. Pick what lasts
 
 Check the claims against the real files, commits or pages, then keep:

@@ -18,7 +18,14 @@ Short enough to read before you install them. They work in Claude Code, Codex, a
 
 ## Start here: your AI operating system
 
-A chat starts from zero every time. An **AIOS** is one folder of plain text where your agent already knows you. Run `/setup-aios`: it asks up to seven questions and builds it.
+A chat starts from zero every time. An **AIOS** is one folder of plain text where your agent already knows you. Make an empty folder, install the skills in it and open your agent there:
+
+```bash
+mkdir my-aios && cd my-aios
+npx skills@latest add rtovardev/skills
+```
+
+Then type `/setup-aios` (`$setup-aios` in Codex). It asks up to seven questions and builds this:
 
 ```text
 my-aios/
@@ -77,7 +84,7 @@ claude plugin install rtovar-skills@rtovar
 
 </details>
 
-Open an empty folder and type `/setup-aios`, or type `/align` before your next long task. In Codex, write `$` instead of `/`.
+Type `/align` before your next long task. In Codex, write `$` instead of `/`.
 
 ## Reference
 
