@@ -41,7 +41,7 @@ Show on one screen: the size before and after, and the changes, numbered and in 
 
 ## 4. Apply
 
-Start from a clean Git state; without Git, ask before deleting anything. Delete what is approved instead of archiving it, since Git keeps the history. Fix every link to what moved.
+Start from a clean Git state. Delete what is approved instead of archiving it, since Git keeps the history. That holds only for committed files: check each one with `git ls-files`, and when a file is ignored, untracked or outside Git, say that deleting it is permanent and get a separate yes. Fix every link to what moved.
 
 Check that every page is reachable from the index and every link opens. Then commit as `tend: <what changed>`, following the rules of that repo, and close with the new size and the questions that are still open.
 
