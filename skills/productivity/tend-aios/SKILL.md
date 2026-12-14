@@ -1,0 +1,48 @@
+---
+name: tend-aios
+description: Review your AI operating system, fix what is stale, duplicated or lost in its context and memory, and keep it small.
+disable-model-invocation: true
+argument-hint: "Folder to review, or nothing for this one"
+---
+
+# Tend Your AIOS
+
+Memory grows on its own; it stays useful only when someone **prunes** it. This review covers the context and the memory. Skills have their own: `/tend-skills`.
+
+Everything before step 4 is read-only.
+
+## 1. Measure
+
+Read `AGENTS.md` and the index, and work from the rules they set. If there is no context or memory yet, point to `/setup-aios` and stop.
+
+Count pages and words per folder, and the words that load in every session. Use Git to see what changed since the last review (the last commit that starts with `tend:`); on a first run, read everything, with one subagent per folder when it does not fit in one reading.
+
+## 2. Find the problems
+
+| Problem | Check |
+|---|---|
+| **Stale** | It says "now" or "pending" about something finished; a date passed; a path, link or tool is gone |
+| **Contradiction** | Two pages, or a page and `AGENTS.md`, say different things |
+| **Duplicate** | The same fact lives in two places |
+| **Orphan** | The index does not reach the page |
+| **Dead weight** | Nobody would miss it: logs, copies, retired work, generated files, what Git already keeps |
+| **Heavy start** | `AGENTS.md` or the index holds detail that belongs in a page |
+| **Exposed** | Credentials, or private data of other people |
+
+Check each one against the real file, link or repo. When two pages disagree, the newest one with a source wins; without a source, it is a question for the user.
+
+**Done when** every page was checked and every problem has its path and evidence. Report a credential right away, by path and without its value: the user has to revoke it, because Git still holds it after the file is gone.
+
+## 3. Propose
+
+Show on one screen: the size before and after, and the changes, numbered and in this order: delete, merge, update, move, link. Mark each one **safe** (a fact anyone can check) or **decision** (only the user knows). Give your recommendation for each decision, and your honest verdict: is this memory the right size for how it is used?
+
+**Stop here until the user approves**, by number or all the safe ones at once.
+
+## 4. Apply
+
+Start from a clean Git state; without Git, ask before deleting anything. Delete what is approved instead of archiving it, since Git keeps the history. Fix every link to what moved.
+
+Check that every page is reachable from the index and every link opens. Then commit as `tend: <what changed>`, following the rules of that repo, and close with the new size and the questions that are still open.
+
+**Done when** every approved number is applied or explained.

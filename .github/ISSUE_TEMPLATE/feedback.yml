@@ -1,0 +1,20 @@
+name: Feedback · Comentarios
+description: A question, an idea or something that did not work. English o español.
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      description: Which one, or "all". / Cuál, o "todas".
+  - type: input
+    id: agent
+    attributes:
+      label: Agent · Agente
+      placeholder: Claude Code, Codex, OpenCode…
+  - type: textarea
+    id: message
+    attributes:
+      label: What happened, or what would you like? · ¿Qué pasó o qué te gustaría?
+      description: Issues are public, so remove private data. / Los issues son públicos; quita los datos privados.
+    validations:
+      required: true

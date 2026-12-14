@@ -1,7 +1,7 @@
 {
   "name": "rtovar-skills",
-  "version": "0.3.0",
-  "description": "Agent skills beyond code: align long tasks, run them to done, recap sessions, and prune your skill set.",
+  "version": "0.4.0",
+  "description": "Agent skills beyond code: set up your personal AI operating system, align long tasks, run them to done, and keep what you learned.",
   "author": {
     "name": "Ricardo Tovar",
     "url": "https://github.com/rtovardev"
@@ -17,8 +17,11 @@
   ],
   "skills": [
     "./skills/productivity/align",
+    "./skills/productivity/document-work",
     "./skills/productivity/finish",
     "./skills/productivity/recap-session",
+    "./skills/productivity/setup-aios",
+    "./skills/productivity/tend-aios",
     "./skills/productivity/tend-skills"
   ]
 }

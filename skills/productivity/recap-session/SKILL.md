@@ -23,6 +23,6 @@ Leave out empty sections. Show it in the conversation; it must fit on one screen
 
 ## 3. Keep what lasts
 
-If another session will need a decision, a fact or a pending item, save it where the user's `AGENTS.md` says notes or memory live. If it names no place, leave it in the recap.
+If another session will need a decision, a fact or a pending item, call the Skill tool with "document-work". If it is not installed, save it where the user's `AGENTS.md` says notes live; if it names no place, leave it in the recap.
 
 **Done when** the user can act without opening the conversation.
