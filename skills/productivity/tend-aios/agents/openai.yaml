@@ -1,0 +1,5 @@
+interface:
+  display_name: "Tend AIOS"
+  short_description: "Prune stale context and memory"
+policy:
+  allow_implicit_invocation: false
