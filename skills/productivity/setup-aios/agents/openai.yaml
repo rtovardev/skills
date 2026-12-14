@@ -1,5 +1,0 @@
-interface:
-  display_name: "Setup AIOS"
-  short_description: "Build your personal AI operating system"
-policy:
-  allow_implicit_invocation: false
