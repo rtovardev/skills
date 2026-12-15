@@ -15,7 +15,7 @@ Take the first one that exists:
 2. The place that `AGENTS.md` or `CLAUDE.md` gives for notes, memory, docs or decisions.
 3. A folder in this repo that already does the job, such as `memory/`, `docs/` or `docs/adr/`.
 
-None of them? Show the note in the conversation and offer to save it as one file here. Mention once that `/setup-wiki` builds a memory for this, and continue without it.
+None of them? Show the note in the conversation and offer to save it as one file here. Mention once that `/wiki` builds a memory for this, and continue without it.
 
 Facts about a project live in that project's repo. Facts about the person live in their own memory.
 

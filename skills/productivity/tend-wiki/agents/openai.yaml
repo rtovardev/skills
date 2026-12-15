@@ -1,5 +1,0 @@
-interface:
-  display_name: "Tend Wiki"
-  short_description: "Audit and prune your personal wiki"
-policy:
-  allow_implicit_invocation: false

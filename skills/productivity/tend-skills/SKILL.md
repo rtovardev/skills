@@ -65,7 +65,7 @@ Read the whole `SKILL.md` and scripts of the two or three best candidates per ga
 
 ## 4. Align
 
-Tell the user what you found in ten lines or fewer, including what surprised you. Then call the Skill tool with "grilling"; if it is not installed, ask one question at a time, each with your recommendation. Cover:
+Tell the user what you found in ten lines or fewer, including what surprised you. Then ask one numbered round of decisions, each with your recommendation (worded so "yes" accepts it). Cover:
 
 - which workflows matter in the coming months, and which are over;
 - which steps they want to decide themselves, and which the agent may start alone;
@@ -94,7 +94,7 @@ Work on a branch. Do the approved moves in this order, so that new skills land i
 1. Move, merge and retire. Before retiring, stop whatever the skill installed, such as timers, hooks or commands; each of those needs its own yes. Fix every pointer to what moved.
 2. Change invocations and descriptions.
 3. Install the approved ones with `npx skills add <owner/repo> --skill <name>`, from the source you read.
-4. Create or rewrite, one skill at a time, with "writing-for-agents" when it is installed.
+4. Create or rewrite, one skill at a time, following [SKILL-SET.md](SKILL-SET.md) and keeping each `SKILL.md` short, concrete, and action-oriented.
 5. Update the router skill and the README.
 
 After each move run the inventory and the repo's own checks again. Test each new or rewritten skill on a real request from the user's history, in a fresh subagent that only gets that request.

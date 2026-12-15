@@ -1,28 +1,29 @@
 ---
 name: recap-session
-description: Recap a work session so the user can pick it up in a minute. Use when closing long work, when the user asks for a recap or to wrap up, or when another skill asks for it.
+description: Recap a work session or dense discussion so the user can digest key points, see the next steps, get an honest read, and decide what to do next. Use when closing long work, pausing a complex thread, or when another skill asks for it.
 ---
 
 # Recap Session
 
-The user comes back after hours and did not see the work. Write in their language, in plain words, and explain every internal name you need.
+Use this when the user returns after autonomous work **or** pauses a dense discussion to see the full picture clearly. Write in their language, in plain words, and explain any internal name you mention.
 
 ## 1. Check the real state
 
-Open again the files, branches, pull requests and deliveries you are about to mention. The recap comes from that state, not from your memory of the conversation.
+Before writing, verify what actually exists on disk: re-open the files, branches, pull requests, outputs, or deliveries you are about to mention. Base the recap on verified state, never on memory alone.
 
-## 2. Write it
+## 2. Write the recap
 
-1. **Conclusion**: one or two sentences. Finished, halfway or stopped, and why.
-2. **What was done**: results with links, not steps.
-3. **Screenshots**: the pages or screens that changed, when they can be seen.
-4. **Checked and unchecked**: which test passed, and what still needs one.
-5. **Your turn**: decisions and actions by urgency, with their dates. Each decision carries your recommendation.
+Structure the recap clearly and omit empty sections. Prioritize scannability and completeness over artificial length cuts, without padding:
 
-Leave out empty sections. Show it in the conversation; it must fit on one screen.
+1. **Summary & key points**: what was concluded or where things stand right now (finished, in progress, paused, or stopped, and why) plus the essential takeaways.
+2. **What was done & verification** *(when work ran)*: concrete results with links (not a play-by-play of steps), screenshots of visual changes when available, what checks passed, and what is still unchecked.
+3. **How we will proceed**: concrete next steps in order so the user sees the exact path forward.
+4. **Realistic read**: your honest, unvarnished assessment of what is being built or decided — what is solid, where the real risks, friction, or over-engineering are, and what you would prioritize or cut.
+5. **Decisions for you**: decisions and actions ordered by urgency (with dates when applicable). Every decision carries your explicit recommendation.
+6. **Suggestions (optional)**: improvements, shortcuts, or ideas worth considering that the user did not ask for — kept clearly separate from mandatory decisions so scope stays clean.
 
 ## 3. Keep what lasts
 
-If another session will need a decision, a fact or a pending item, call the Skill tool with "document-work". If it is not installed, save it where the user's `AGENTS.md` says notes live; if it names no place, leave it in the recap.
+If a future session will need a decision, a verified fact, or a pending item, call the Skill tool with `document-work` (if it is not installed, save it where the user's `AGENTS.md` says notes live, or leave it in the recap).
 
-**Done when** the user can act without opening the conversation.
+**Done when** the user can understand the real state, evaluate your honest read, and act on the decisions without re-reading the conversation.
