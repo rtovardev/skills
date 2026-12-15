@@ -1,5 +1,0 @@
-interface:
-  display_name: "Setup Wiki"
-  short_description: "Set up or improve your personal wiki"
-policy:
-  allow_implicit_invocation: false

@@ -1,7 +1,7 @@
 {
   "name": "rtovar-skills",
-  "version": "0.5.0",
-  "description": "Agent skills beyond code: set up and tend your personal wiki, align long tasks, run them to done, prepare for exams, and keep what you learned.",
+  "version": "0.6.0",
+  "description": "Self-contained agent skills beyond code: set up and tend your personal wiki, align long tasks, run them to done, recap sessions honestly, and study any topic or exam.",
   "author": {
     "name": "Ricardo Tovar",
     "url": "https://github.com/rtovardev"
@@ -20,11 +20,10 @@
   "skills": [
     "./skills/productivity/align",
     "./skills/productivity/document-work",
-    "./skills/productivity/exam-prep",
     "./skills/productivity/finish",
     "./skills/productivity/recap-session",
-    "./skills/productivity/setup-wiki",
+    "./skills/productivity/study",
     "./skills/productivity/tend-skills",
-    "./skills/productivity/tend-wiki"
+    "./skills/productivity/wiki"
   ]
 }

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Wiki"
+  short_description: "Set up, adopt, or tend your personal wiki"
+policy:
+  allow_implicit_invocation: false
