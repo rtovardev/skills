@@ -15,7 +15,7 @@ Finding **facts** is your job, never the user's. When a question needs a fact fr
 
 ### 1b. Research the best stack before touching anything
 
-Before proposing the plan, research the best tools, skills, plugins, and MCPs for this specific job. Check the user's skill sources (`rtovardev/skills`, `mattpocock/skills`, `personal-wiki/Skills/`, and `mart-wiki` for MART work) plus ecosystem tools relevant to the task.
+Before proposing the plan, research the best tools, skills, plugins, and MCPs for this specific job. Check the user's configured skill sources, installed tools, and relevant ecosystem options for the task.
 
 Do not install anything silently. In Step 2 or Step 3, propose the exact stack you recommend and explain **why** each piece earns its spot (what it speeds up, prevents, or replaces). Only download, enable, or wire up those skills, plugins, or MCPs in the repo, sandbox, or environment after the user approves the brief.
 
