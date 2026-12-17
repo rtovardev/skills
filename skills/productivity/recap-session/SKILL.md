@@ -24,7 +24,7 @@ Structure the recap clearly and omit empty sections. Prioritize scannability and
 5. **Decisions for you**: decisions and actions ordered by urgency (with dates when applicable). Every decision carries your explicit recommendation, and a visual decision carries its screenshot right under it.
 6. **Suggestions (optional)**: improvements, shortcuts, or ideas worth considering that the user did not ask for — kept clearly separate from mandatory decisions so scope stays clean.
 
-**Show visuals in the chat.** Embed every screenshot in the recap itself with the harness's image syntax (in Markdown, `![label](/absolute/path.png)`), so the user decides there without opening the design tool; link the tool only for a broader review. Put many related screens in one contact sheet.
+**Show visuals in the chat.** Embed every screenshot in the recap itself with the harness's image syntax (in Markdown, `![label](/absolute/path.png)`), so the user decides there without opening the design tool; link the tool only for a broader review. Show each screenshot once, and put more than three related screens in one contact sheet. If the chat cannot display local images, attach the files or link them.
 
 ## 3. Keep what lasts
 
