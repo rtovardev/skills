@@ -11,16 +11,20 @@ Use this when the user returns after autonomous work **or** pauses a dense discu
 
 Before writing, verify what actually exists on disk: re-open the files, branches, pull requests, outputs, or deliveries you are about to mention. Base the recap on verified state, never on memory alone.
 
+When the session produced or reviewed anything visual (screens, designs, charts, documents), have a screenshot on disk for each piece: export or capture any that is missing; if you cannot, say so and link the source.
+
 ## 2. Write the recap
 
 Structure the recap clearly and omit empty sections. Prioritize scannability and completeness over artificial length cuts, without padding:
 
 1. **Summary & key points**: what was concluded or where things stand right now (finished, in progress, paused, or stopped, and why) plus the essential takeaways.
-2. **What was done & verification** *(when work ran)*: concrete results with links (not a play-by-play of steps), screenshots of visual changes when available, what checks passed, and what is still unchecked.
+2. **What was done & verification** *(when work ran)*: concrete results with links (not a play-by-play of steps), the screenshot of each visual result, what checks passed, and what is still unchecked.
 3. **How we will proceed**: concrete next steps in order so the user sees the exact path forward.
 4. **Realistic read**: your honest, unvarnished assessment of what is being built or decided — what is solid, where the real risks, friction, or over-engineering are, and what you would prioritize or cut.
-5. **Decisions for you**: decisions and actions ordered by urgency (with dates when applicable). Every decision carries your explicit recommendation.
+5. **Decisions for you**: decisions and actions ordered by urgency (with dates when applicable). Every decision carries your explicit recommendation, and a visual decision carries its screenshot right under it.
 6. **Suggestions (optional)**: improvements, shortcuts, or ideas worth considering that the user did not ask for — kept clearly separate from mandatory decisions so scope stays clean.
+
+**Show visuals in the chat.** Embed every screenshot in the recap itself with the harness's image syntax (in Markdown, `![label](/absolute/path.png)`), so the user decides there without opening the design tool; link the tool only for a broader review. Show each screenshot once, and put more than three related screens in one contact sheet. If the chat cannot display local images, attach the files or link them.
 
 ## 3. Keep what lasts
 
