@@ -6,10 +6,10 @@
     {
       "name": "rtovar-skills",
       "source": "./",
-      "version": "0.6.0",
-      "description": "Self-contained agent skills beyond code: set up and tend your personal wiki, align long tasks, run them to done, recap sessions honestly, and study any topic or exam.",
+      "version": "0.7.0",
+      "description": "Self-contained agent skills beyond code: set up and tend your personal wiki, align long tasks, run them to done, recap sessions honestly, research decisions with checkable sources, and study any topic or exam.",
       "category": "productivity",
-      "keywords": ["skills", "productivity", "wiki", "study", "brief", "audit"]
+      "keywords": ["skills", "productivity", "wiki", "study", "research", "brief", "audit"]
     }
   ]
 }
