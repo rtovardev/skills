@@ -1,7 +1,7 @@
 {
   "name": "rtovar-skills",
-  "version": "0.6.0",
-  "description": "Self-contained agent skills beyond code: set up and tend your personal wiki, align long tasks, run them to done, recap sessions honestly, and study any topic or exam.",
+  "version": "0.7.0",
+  "description": "Self-contained agent skills beyond code: set up and tend your personal wiki, align long tasks, run them to done, recap sessions honestly, research decisions with checkable sources, and study any topic or exam.",
   "author": {
     "name": "Ricardo Tovar",
     "url": "https://github.com/rtovardev"
@@ -14,6 +14,7 @@
     "productivity",
     "wiki",
     "study",
+    "research",
     "brief",
     "audit"
   ],
@@ -24,6 +25,7 @@
     "./skills/productivity/recap-session",
     "./skills/productivity/study",
     "./skills/productivity/tend-skills",
+    "./skills/productivity/web-research",
     "./skills/productivity/wiki"
   ]
 }

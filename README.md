@@ -12,7 +12,7 @@
 
 [![skills.sh](https://img.shields.io/badge/skills.sh-rtovardev%2Fskills-0A1628)](https://skills.sh/rtovardev/skills)
 
-Matt Pocock covers the codebase. These seven self-contained skills cover productivity, studying, and personal organization with AI beyond software engineering: a personal wiki that remembers your context, a loop to agree on long work and run it to done, and a study workflow for any topic or exam.
+Matt Pocock covers the codebase. These eight self-contained skills cover productivity, research, studying, and personal organization with AI beyond software engineering: a personal wiki that remembers your context, a loop to agree on long work and run it to done, web research you can check, and a study workflow for any topic or exam.
 
 Short enough to read before you install them. Zero external skill dependencies. They work in Claude Code, Codex, and any agent that supports [Agent Skills](https://agentskills.io).
 
@@ -50,6 +50,7 @@ align (BRIEF.md) → /finish (execute & verify) → recap-session (state, read &
 - **`/finish`** works through `BRIEF.md` end to end, checks every requirement with evidence, and stops where you agreed.
 - **`recap-session`** works both when closing long work and when pausing a dense discussion: verifies real file state, lays out key points, next steps, an honest realistic read, prioritized decisions with recommendations, and optional suggestions.
 - **`study`** builds and runs a stateful study workspace for any topic, course, or exam — open mode or deadline mode, local source ingestion, diagnostic roadmap, spaced recall checks on return, practice verification, and a navigable `index.html`.
+- **`web-research`** agrees on the goal and the tools before searching, sends subagents to the original sources, has a fresh one verify the draft, and remembers which tools you accepted or turned down.
 - **`/tend-skills`** runs on the side to keep your skill set small: it measures real usage and proposes numbered adds, merges or retirements.
 
 ## Code vs. everything else
@@ -58,6 +59,7 @@ align (BRIEF.md) → /finish (execute & verify) → recap-session (state, read &
 | --- | --- |
 | **Code** | [Matt Pocock's skills](https://github.com/mattpocock/skills) (`grill-me`, `to-spec`, `tdd`) + `recap-session`, `document-work` & `/tend-skills` |
 | **Everything else** *(reports, proposals, research, workshops)* | `/wiki`, then `align` → `/finish` → `recap-session` |
+| **A decision that depends on public facts** *(a provider, a price, a requirement)* | `web-research` |
 | **Studying & exams** *(topics, books, midterms, certifications)* | `study` (open mode or deadline mode) |
 
 ## Installation (30-second setup)
@@ -107,15 +109,17 @@ Type `/align` before your next long task. In Codex, write `$` instead of `/`.
 - **[document-work](skills/productivity/document-work/SKILL.md)**: Write down what a session decided or learned, in the place you already keep notes.
 - **[recap-session](skills/productivity/recap-session/SKILL.md)**: Recap a work session or dense discussion with verified state, next steps, an honest read, decisions, and suggestions.
 - **[study](skills/productivity/study/SKILL.md)**: Build and run a stateful study workspace for any topic or exam, with source-grounded lessons, spaced recall, practice verification, and `index.html`.
+- **[web-research](skills/productivity/web-research/SKILL.md)**: Research a decision on the web, with the stack agreed first, subagents, a verifier, and a sentence, link and date behind every fact.
 
 > **Privacy & requirements (`tend-skills`):** Its audit script requires Python 3.9+, reads only your local Claude Code and Codex logs, and sends nothing over the network. Searching [skills.sh](https://skills.sh/) sends only the general terms your agent searches for.
 
 ## En español
 
-Siete skills autocontenidas de productividad, estudio y organización personal con IA más allá del desarrollo de software. Te responden en tu idioma.
+Ocho skills autocontenidas de productividad, investigación, estudio y organización personal con IA más allá del desarrollo de software. Te responden en tu idioma.
 
 - **Tu wiki personal:** `/wiki` crea tu carpeta de contexto y memoria desde cero, adopta un sistema de notas existente o poda una wiki activa; `document-work` guarda lo que vale la pena.
 - **Trabajo largo:** `align` acuerda el encargo en rondas por frontera y lo deja en `BRIEF.md`, `/finish` lo ejecuta y verifica, y `recap-session` te entrega estado real, lectura realista, decisiones y sugerencias.
+- **Investigar para decidir:** `web-research` acuerda contigo el objetivo y las herramientas, reparte la búsqueda entre subagentes, pasa un verificador y te da cada dato con su frase, su enlace y su fecha. Recuerda qué herramientas aceptaste y cuáles no.
 - **Estudio y exámenes:** `study` monta y corre un espacio de estudio para cualquier tema o examen, con fuentes citadas, recall espaciado al retomar, verificación práctica y panel `index.html`.
 - **Tus skills:** `/tend-skills` las audita según tu uso real.
 
