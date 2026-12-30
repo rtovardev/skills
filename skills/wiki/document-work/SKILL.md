@@ -5,6 +5,8 @@ description: Write down what a session decided or learned, in the place the user
 
 # Document Work
 
+The repository's own `AGENTS.md`, `CLAUDE.md`, or local writing skill wins over this skill on where notes live, changelog entries, and validation checks. Read them first.
+
 A **note** is what a future session would otherwise have to ask for or work out again. Write it in the user's language.
 
 ## 1. Find the place
@@ -19,7 +21,7 @@ None of them? Show the note in the conversation and offer to save it as one file
 
 Facts about a project live in that project's repo. Facts about the person live in their own memory.
 
-If the repo is public, or you cannot tell, show the note and wait for a yes before writing it: plans, prices and opinions may be private even when they are the user's own.
+If the repo is public, always show the note and wait for a yes before writing it. If visibility is unknown, do the same unless `AGENTS.md` or the user explicitly confirms writing to this target: plans, prices and opinions may be private even when they are the user's own.
 
 ## 2. Pick what lasts
 
@@ -36,7 +38,11 @@ Anything the files or the Git history already show stays there. Credentials, and
 
 ## 3. Write
 
-Follow the format the place already has. Search it first: when a note covers the topic, update that one and replace what is no longer true. In a dated decision log, add the new entry and mark the old one as replaced. Otherwise write one note per topic:
+Follow the format and order the place already has. Search it first:
+
+- In a dated decision log, add the new entry (matching its newest-first or append-only order) and mark any superseded entry as replaced.
+- When an existing topic note also states the old fact, update that note too so the repo does not contradict itself.
+- Otherwise write one note per topic:
 
 ```markdown
 # Topic
@@ -50,9 +56,9 @@ The conclusion, in two or three lines.
 Facts with dates, numbers and links. Each decision with its reason.
 ```
 
-Link the note from the index of that place, and from related notes.
+Link the note from the index of that place and from related notes, and record any changelog entry or run any validation check named in `AGENTS.md`.
 
-**Done when** someone who missed this session can reach the note from the index and act on it.
+**Done when** someone who missed this session can reach the note from the index, no existing note contradicts it, and repo checks pass.
 
 ## 4. Say what you saved
 
