@@ -1,16 +1,8 @@
-<p>
-  <a href="https://ricardotovar.vercel.app">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.svg">
-      <img alt="Ricardo Tovar // IA sin humo" src="assets/logo-light.svg" width="387">
-    </picture>
-  </a>
-</p>
-
 # Agent Skills Beyond Code
 
-[![skills.sh](https://img.shields.io/badge/skills.sh-rtovardev%2Fskills-0A1628)](https://skills.sh/rtovardev/skills)
+[![skills.sh](https://img.shields.io/badge/skills.sh-rtovardev%2Fskills-1A3560)](https://skills.sh/rtovardev/skills)
+
+By [Ricardo Tovar](https://ricardotovar.vercel.app) · Co-founder & CTO at [MART automations](https://martautomations.com).
 
 Matt Pocock covers the codebase. These nine self-contained skills are organized into three domains — **wiki**, **productivity**, and **git** — covering a personal wiki that remembers your context and picks your starter skills, a loop to agree on long work and run it to done, web research you can check, and safe Git guardrails that isolate work before editing and verify changes through push.
 
@@ -155,4 +147,4 @@ Inspired by [Matt Pocock's skills](https://github.com/mattpocock/skills), which 
   <a href="https://ricardotovar.vercel.app"><img alt="Ricardo Tovar" src=".claude-plugin/icon.png" width="56"></a>
 </p>
 
-[Ricardo Tovar](https://ricardotovar.vercel.app) · [LinkedIn](https://www.linkedin.com/in/ricardotovar-ai) · [X](https://x.com/rtovardev) · [Instagram](https://www.instagram.com/ricardotovar.ai) · [MIT License](LICENSE)
+[Ricardo Tovar](https://ricardotovar.vercel.app) · [MART automations](https://martautomations.com) · [LinkedIn](https://www.linkedin.com/in/ricardotovar-ai) · [X](https://x.com/rtovardev) · [Instagram](https://www.instagram.com/ricardotovar.ai) · [MIT License](LICENSE)
