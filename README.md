@@ -12,7 +12,7 @@
 
 [![skills.sh](https://img.shields.io/badge/skills.sh-rtovardev%2Fskills-0A1628)](https://skills.sh/rtovardev/skills)
 
-Matt Pocock covers the codebase. These ten self-contained skills are organized into three domains — **wiki**, **productivity**, and **git** — covering a personal wiki that remembers your context and picks your starter skills, a loop to agree on long work and run it to done, web research you can check, a study workflow for any topic or exam, and safe Git guardrails that isolate work before editing and verify changes through push.
+Matt Pocock covers the codebase. These nine self-contained skills are organized into three domains — **wiki**, **productivity**, and **git** — covering a personal wiki that remembers your context and picks your starter skills, a loop to agree on long work and run it to done, web research you can check, and safe Git guardrails that isolate work before editing and verify changes through push.
 
 Short enough to read before you install them. Zero external skill dependencies. They work in Claude Code, Codex, and any agent that supports [Agent Skills](https://agentskills.io).
 
@@ -49,7 +49,6 @@ align (BRIEF.md) → /finish (execute & verify) → recap-session (state, read &
 - **`align`** studies the request, runs frontier rounds of decisions (including tools/scripts when non-software deliverables use code), and writes the agreement to `BRIEF.md`.
 - **`/finish`** works through `BRIEF.md` end to end, checks every requirement with evidence, and stops where you agreed.
 - **`recap-session`** works both when closing long work and when pausing a dense discussion: verifies real file state, lays out key points, next steps, an honest realistic read, prioritized decisions with recommendations, and optional suggestions.
-- **`study`** builds and runs a stateful study workspace for any topic, course, or exam — open mode or deadline mode, local source ingestion, diagnostic roadmap, spaced recall checks on return, practice verification, and a navigable `index.html`.
 - **`web-research`** agrees on the goal and the tools before searching, sends subagents to the original sources, has a fresh one verify the draft, and remembers which tools you accepted or turned down.
 - **`/tend-skills`** runs on the side to keep your skill set small: it measures real usage and proposes numbered adds, merges or retirements.
 
@@ -65,7 +64,6 @@ align (BRIEF.md) → /finish (execute & verify) → recap-session (state, read &
 | **Code** | [Matt Pocock's skills](https://github.com/mattpocock/skills) (`grill-me`, `to-spec`, `tdd`, `pr`) + `git-start`, `git-ship`, `recap-session`, `document-work` & `/tend-skills` |
 | **Everything else** *(reports, proposals, research, workshops)* | `/wiki`, then `align` → `/finish` → `recap-session` |
 | **A decision that depends on public facts** *(a provider, a price, a requirement)* | `web-research` |
-| **Studying & exams** *(topics, books, midterms, certifications)* | `study` (open mode or deadline mode) |
 
 ## Installation (30-second setup)
 
@@ -94,7 +92,7 @@ claude plugin install rtovar-skills@rtovar
 
 Type `/align` before your next long task. In Codex, write `$` instead of `/`.
 
-> **Upgrading from v0.7?** `wiki` and `document-work` moved into `skills/wiki/`, and `git-start` + `git-ship` arrived in `skills/git/`. Run `npx skills@latest add rtovardev/skills` (add `-g` for global installs) or `claude plugin update rtovar-skills@rtovar` to refresh the relocated paths and install the new Git skills. *(Upgrading from v0.5? Remove the old names with `npx skills remove setup-wiki tend-wiki exam-prep`.)*
+> **Upgrading from v0.7?** `wiki` and `document-work` moved into `skills/wiki/`, `git-start` + `git-ship` arrived in `skills/git/`, and `study` was removed. Run `npx skills@latest add rtovardev/skills` (add `-g` for global installs) and `npx skills remove study`, or `claude plugin update rtovar-skills@rtovar`. *(Upgrading from v0.5? Remove the old names with `npx skills remove setup-wiki tend-wiki exam-prep`.)*
 
 ## Reference
 
@@ -121,7 +119,6 @@ Type `/align` before your next long task. In Codex, write `$` instead of `/`.
 
 - **[align](skills/productivity/align/SKILL.md)**: Agree on a long piece of work before starting via frontier decision rounds and write the contract to `BRIEF.md`.
 - **[recap-session](skills/productivity/recap-session/SKILL.md)**: Recap a work session or dense discussion with verified state, next steps, an honest read, decisions, and suggestions.
-- **[study](skills/productivity/study/SKILL.md)**: Build and run a stateful study workspace for any topic or exam, with source-grounded lessons, spaced recall, practice verification, and `index.html`.
 - **[web-research](skills/productivity/web-research/SKILL.md)**: Research a decision on the web, with the stack agreed first, subagents, a verifier, and a sentence, link and date behind every fact.
 
 ### Git
@@ -135,11 +132,11 @@ Type `/align` before your next long task. In Codex, write `$` instead of `/`.
 
 ## En español
 
-Diez skills autocontenidas en tres dominios —**wiki**, **productividad** y **git**— para trabajar con IA más allá del código y cuidar tus repositorios. Te responden en tu idioma.
+Nueve skills autocontenidas en tres dominios —**wiki**, **productividad** y **git**— para trabajar con IA más allá del código y cuidar tus repositorios. Te responden en tu idioma.
 
 - **Tu wiki personal (`wiki/`):** `/wiki` crea tu carpeta de contexto y memoria desde cero, recomienda e instala solo las skills que apruebes, adopta notas existentes o poda una wiki activa; `document-work` guarda lo que vale la pena.
 - **Trabajo largo (`productivity/`):** `align` acuerda el encargo en rondas por frontera y lo deja en `BRIEF.md`, `/finish` lo ejecuta y verifica, y `recap-session` te entrega estado real, lectura realista, decisiones y sugerencias.
-- **Investigar y estudiar (`productivity/`):** `web-research` investiga decisiones con fuentes verificables; `study` monta un espacio de estudio con recall espaciado y panel `index.html`; `/tend-skills` audita tus skills contra tu uso real.
+- **Investigar y cuidar tus skills (`productivity/`):** `web-research` investiga decisiones con fuentes verificables; `/tend-skills` audita tus skills contra tu uso real.
 - **Git sin sustos (`git/`):** `git-start` aísla tu trabajo en rama o worktree antes de editar sin tocar cambios ajenos; `git-ship` revisa el diff completo, corre los checks del repo, hace commit y verifica que el push llegó al remoto, siempre respetando las reglas y permisos del repo.
 
 ¿Dudas, ideas o algo no funcionó? [Abre un issue](https://github.com/rtovardev/skills/issues/new/choose) en español o en inglés, o escríbeme por [LinkedIn](https://www.linkedin.com/in/ricardotovar-ai).
@@ -150,7 +147,7 @@ These skills are free and open for everyone, and I maintain them: I use them eve
 
 ## Credits
 
-Inspired by [Matt Pocock's skills](https://github.com/mattpocock/skills), which handle the engineering side and gave this repo its bucket layout and invocation model. The frontier interview method in `align` is adapted from his `grilling` skill, and the learning-science backbone in `study` is adapted from his `teach` skill (extended with open/deadline modes, local source ingestion, diagnostic roadmaps, spaced recall checks on return, and a navigable dashboard). The memory in `/wiki` follows [Andrej Karpathy's LLM wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). Every skill in this repo works completely standalone.
+Inspired by [Matt Pocock's skills](https://github.com/mattpocock/skills), which handle the engineering side and gave this repo its invocation model. The frontier interview method in `align` is adapted from his `grilling` skill, and the memory in `/wiki` follows [Andrej Karpathy's LLM wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). Every skill in this repo works completely standalone.
 
 ---
 

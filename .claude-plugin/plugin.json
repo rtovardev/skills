@@ -1,7 +1,7 @@
 {
   "name": "rtovar-skills",
   "version": "0.8.0",
-  "description": "Self-contained agent skills across three domains — wiki, productivity, and git: set up and tend a personal wiki, align and finish long tasks, recap sessions honestly, research decisions, study any topic, and isolate or ship Git work safely.",
+  "description": "Self-contained agent skills across three domains — wiki, productivity, and git: set up and tend a personal wiki, align and finish long tasks, recap sessions honestly, research decisions, and isolate or ship Git work safely.",
   "author": {
     "name": "Ricardo Tovar",
     "url": "https://github.com/rtovardev"
@@ -14,7 +14,6 @@
     "wiki",
     "productivity",
     "git",
-    "study",
     "research",
     "brief",
     "audit"
@@ -25,7 +24,6 @@
     "./skills/productivity/align",
     "./skills/productivity/finish",
     "./skills/productivity/recap-session",
-    "./skills/productivity/study",
     "./skills/productivity/tend-skills",
     "./skills/productivity/web-research",
     "./skills/wiki/document-work",
