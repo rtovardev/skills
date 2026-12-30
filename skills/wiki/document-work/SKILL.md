@@ -21,7 +21,7 @@ None of them? Show the note in the conversation and offer to save it as one file
 
 Facts about a project live in that project's repo. Facts about the person live in their own memory.
 
-If the repo is public — or visibility is unknown and neither `AGENTS.md` nor the user explicitly confirms writing to this target — show the note and wait for a yes before writing private details: plans, prices and opinions may be private even when they are the user's own.
+If the repo is public, always show the note and wait for a yes before writing it. If visibility is unknown, do the same unless `AGENTS.md` or the user explicitly confirms writing to this target: plans, prices and opinions may be private even when they are the user's own.
 
 ## 2. Pick what lasts
 
