@@ -1,7 +1,7 @@
 {
   "name": "rtovar-skills",
-  "version": "0.7.0",
-  "description": "Self-contained agent skills beyond code: set up and tend your personal wiki, align long tasks, run them to done, recap sessions honestly, research decisions with checkable sources, and study any topic or exam.",
+  "version": "0.8.0",
+  "description": "Self-contained agent skills across three domains — wiki, productivity, and git: set up and tend a personal wiki, align and finish long tasks, recap sessions honestly, research decisions, study any topic, and isolate or ship Git work safely.",
   "author": {
     "name": "Ricardo Tovar",
     "url": "https://github.com/rtovardev"
@@ -11,21 +11,24 @@
   "license": "MIT",
   "keywords": [
     "skills",
-    "productivity",
     "wiki",
+    "productivity",
+    "git",
     "study",
     "research",
     "brief",
     "audit"
   ],
   "skills": [
+    "./skills/git/git-ship",
+    "./skills/git/git-start",
     "./skills/productivity/align",
-    "./skills/productivity/document-work",
     "./skills/productivity/finish",
     "./skills/productivity/recap-session",
     "./skills/productivity/study",
     "./skills/productivity/tend-skills",
     "./skills/productivity/web-research",
-    "./skills/productivity/wiki"
+    "./skills/wiki/document-work",
+    "./skills/wiki/wiki"
   ]
 }

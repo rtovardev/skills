@@ -93,10 +93,12 @@ class SkillAuditTests(unittest.TestCase):
 class RepoTests(unittest.TestCase):
     def test_promoted_skills_are_listed_everywhere(self):
         plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())
+        marketplace = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
         readme = (ROOT / "README.md").read_text()
-        promoted = sorted(p.parent.relative_to(ROOT).as_posix() for bucket in ("engineering", "productivity")
-                          for p in (ROOT / "skills" / bucket).glob("*/SKILL.md"))
+        promoted = sorted(p.parent.relative_to(ROOT).as_posix() for domain in ("wiki", "productivity", "git")
+                          for p in (ROOT / "skills" / domain).glob("*/SKILL.md"))
         self.assertEqual(sorted(s.removeprefix("./") for s in plugin["skills"]), promoted)
+        self.assertEqual(marketplace["plugins"][0]["version"], plugin["version"])
         for path in promoted:
             self.assertIn(f"({path}/SKILL.md)", readme)
 
