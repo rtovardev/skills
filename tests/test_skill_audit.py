@@ -4,6 +4,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,8 +47,8 @@ class SkillAuditTests(unittest.TestCase):
         return subprocess.run([sys.executable, str(SCRIPT), *map(str, args)], capture_output=True, text=True,
                               env={**os.environ, "HOME": str(self.home)})
 
-    def audit(self):
-        result = self.run_script("--skills", self.home / "set", "--sessions", "--json")
+    def audit(self, *args):
+        result = self.run_script("--skills", self.home / "set", "--sessions", "--json", *args)
         self.assertEqual(result.returncode, 0, result.stderr)
         return {s["name"]: s for s in json.loads(result.stdout)["skills"]}
 
@@ -74,6 +75,26 @@ class SkillAuditTests(unittest.TestCase):
                  {"type": "user", "uuid": "1", "message": {"content": "tidy up"}},
                  {"type": "user", "uuid": "2", "promptSource": "sdk", "message": {"content": "automated"}}, call)
         self.assertEqual(self.audit()["alpha"]["invoked"], 1)
+        self.assertEqual(self.prompts(), ["tidy up"])
+
+    def test_since_skips_files_last_written_before_that_day(self):
+        call = {"type": "assistant", "message": {"content": [
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "alpha"}}]}}
+        day = datetime(2026, 1, 2, tzinfo=timezone.utc).timestamp()
+        # Both hold a use from that day, so only the file date can leave one out.
+        for name, written in (("before", day - 1), ("after", day)):
+            self.log(f".claude/projects/p/{name}.jsonl", call)
+            os.utime(self.home / f".claude/projects/p/{name}.jsonl", (written, written))
+        self.assertEqual(self.audit()["alpha"]["invoked"], 2)
+        self.assertEqual(self.audit("--since", "2026-01-02")["alpha"]["invoked"], 1)
+        self.assertNotEqual(self.run_script("--skills", self.home / "set", "--since", "yesterday").returncode, 0)
+
+    def test_prompts_typed_in_t3_code_count(self):
+        def sdk(message, entrypoint, text):
+            return {"type": "user", "uuid": message, "promptSource": "sdk", "entrypoint": entrypoint,
+                    "message": {"content": text}}
+        self.log(".claude/projects/p/s.jsonl", sdk("1", "t3-code", "tidy up"), sdk("2", "sdk-cli", "automated"),
+                 sdk("3", "t3-code", "[T3 Code: message from another thread]"))
         self.assertEqual(self.prompts(), ["tidy up"])
 
     def test_prompts_never_touch_an_existing_file_or_link(self):
