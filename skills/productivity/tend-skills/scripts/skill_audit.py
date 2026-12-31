@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 from collections import Counter, defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -89,7 +90,17 @@ def read_skill(path):
             "description_chars": len(desc), "problems": problems}
 
 
-def session_files():
+def written_since(path, since):
+    """A log last written before the day started (UTC, like its timestamps) holds nothing from it."""
+    if not since:
+        return True
+    try:
+        return path.stat().st_mtime >= datetime.fromisoformat(since).replace(tzinfo=timezone.utc).timestamp()
+    except OSError:
+        return True  # let read_lines report it
+
+
+def session_files(since):
     homes = [(p, "claude") for p in HOME.glob(".claude*/projects")]
     for pattern in (".codex*/sessions", ".codex*/archived_sessions", ".codex-profiles/*/sessions",
                     ".codex-profiles/*/archived_sessions"):
@@ -100,7 +111,7 @@ def session_files():
         if real not in done:
             done.add(real)
             for f in Path(real).rglob("*.jsonl*"):
-                if f.suffix in (".jsonl", ".zst"):
+                if f.suffix in (".jsonl", ".zst") and written_since(f, since):
                     yield f, agent
 
 
@@ -190,7 +201,7 @@ def root_of(session, parents):
 def count_uses(since, alias):
     """Count sessions, not calls. Invoked by name and merely opened are kept apart."""
     started, opened, parents, uses, unread = defaultdict(dict), defaultdict(dict), {}, [], 0
-    for f, agent in session_files():
+    for f, agent in session_files(since):
         lines = read_lines(f)
         if lines is None:
             unread += 1
@@ -221,6 +232,11 @@ def count_uses(since, alias):
     return invoked, read, last, notes
 
 
+def from_script(d):
+    """T3 Code runs Claude Code through its SDK, but a person types there."""
+    return d.get("promptSource") == "sdk" and d.get("entrypoint") != "t3-code"
+
+
 def typed_text(line, agent):
     """(message id, day, text) when the line is something the user typed."""
     try:
@@ -230,7 +246,7 @@ def typed_text(line, agent):
     if not isinstance(d, dict):
         return None
     if agent == "claude":
-        if d.get("type") != "user" or d.get("isMeta") or d.get("promptSource") == "sdk" or not isinstance(d.get("message"), dict):
+        if d.get("type") != "user" or d.get("isMeta") or from_script(d) or not isinstance(d.get("message"), dict):
             return None
         text = d["message"].get("content")
         if isinstance(text, list):
@@ -254,7 +270,7 @@ def save_prompts(out, since):
         sys.exit(f"Cannot create {out}: {e.strerror}. Name a new file in an existing folder.")
     seen, sessions = set(), set()
     with os.fdopen(fd, "w", encoding="utf-8") as fh:
-        for f, agent in session_files():
+        for f, agent in session_files(since):
             lines = read_lines(f) or []
             session, parent = session_of(f, agent, lines)
             if parent:
@@ -281,6 +297,11 @@ def main():
     p.add_argument("--prompts", metavar="FILE", help="save what the user typed to a new file, one JSON per line, and exit")
     p.add_argument("--json", action="store_true")
     a = p.parse_args()
+    try:
+        if a.since:
+            a.since = datetime.strptime(a.since, "%Y-%m-%d").date().isoformat()
+    except ValueError:
+        p.error("--since takes YYYY-MM-DD")
     if a.prompts:
         save_prompts(Path(a.prompts).expanduser(), a.since)
         return
