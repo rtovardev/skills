@@ -7,17 +7,24 @@ argument-hint: "Path to a BRIEF.md, or nothing for the one in this session"
 
 # Finish
 
-When the user types this, they approve the brief. From here you work alone until the goal is met or a stop condition is reached.
+When the user types this and there is a brief, they approve it. From here you work alone until the goal is met or a stop condition is reached.
 
 ## 1. Open the brief
 
-Use the given path, or the `BRIEF.md` of this session or folder. If there are several, ask which one. If there is none, call the Skill tool with "align" and end once the brief is written.
+Use the given path, or the `BRIEF.md` of this session or folder. If there are several, ask which one.
+
+If there is none, write it first. Use the `align` skill if it is installed. If it is not:
+
+1. Read the request and its files. Look up facts yourself. Each decision only the user can make goes under "Open questions", with your recommendation.
+2. Write `BRIEF.md` in the work folder, in the user's language, with these sections: Status, Due (if there is a date), Goal, Requirements (with their source), Decisions, Open questions, The user's part (their opinions, experiences and data, never invented), Plan (each step with a "Done when"), Checks, When to stop (time limit, and what is reserved for the user: always submitting, sending, publishing, paying and deleting) and Progress. Set the status to `agreed`, or `proposed` while questions are open.
+
+Either way, show the brief and end there. The user has not approved it yet: typing this again does.
 
 If it has open questions, ask them before starting; the user can accept all your recommendations at once. Move the answers to "Decisions". Then set the status to `in progress` and note the start time from `date`. If it was already in progress, continue from "Progress".
 
 ## 2. Work the plan
 
-Follow the steps in order and call the skill each one names. When a step closes, tick it and write its evidence under "Progress": a path, a command's output or a screenshot. That lets another session continue if this one is cut off.
+Follow the steps in order and use the skill each one names. If that skill is not installed, do the step without it and say so under "Progress". When a step closes, tick it and write its evidence under "Progress": a path, a command's output or a screenshot. That lets another session continue if this one is cut off.
 
 Hand large reading and independent steps to subagents with a fresh context. Give them paths instead of pasted content.
 
@@ -40,4 +47,11 @@ Run every item under "Checks". Then ask a subagent with a fresh context to compa
 
 ## 4. Close
 
-Set the status to `finished` or `stopped` and call the Skill tool with "recap-session". Whatever is reserved for the user is left ready for their approval.
+Set the status to `finished` or `stopped`. Whatever is reserved for the user is left ready for their approval.
+
+Then give the recap with the `recap-session` skill if it is installed. If it is not, open the results again and write it in the chat from what is there, in the user's language:
+
+1. **State**: finished or stopped, and why.
+2. **Results**: each one with its link, what was checked and what was not.
+3. **Honest read**: what is solid and what is weak or risky.
+4. **Decisions for the user**: what is pending, blocked or waiting for approval, most urgent first, each with your recommendation.
