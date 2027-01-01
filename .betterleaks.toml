@@ -10,7 +10,7 @@ useDefault = true
 [[rules]]
 id = "local-path"
 description = "A path from someone's computer. Write ~/, a relative path, or a placeholder such as /home/you."
-regex = '''(?:(?:^|[^\pL\w.~/\\-]|\\[nrt])(?:(?:file|ssh|sftp|vscode)://[\w@.:-]*)?(?:(?:/mnt)?/[a-z]|[A-Za-z]:|[\\/]{2}wsl[\w.$]*[\\/]+[\w.-]+)?[\\/]{1,2}(?:home|Users|Volumes|root)[\\/]{1,2}|(?i:[a-z]:[\\/]{1,2}users[\\/]{1,2})|\bprojects[\\/]{1,2}(?:[A-Za-z]-)?-(?:home|Users)-)([\pL\w.][\pL\w.-]*)'''
+regex = '''(?:(?:^|[^\pL\w.~/\\-]|\\[nrt])(?:(?:file|ssh|sftp|vscode)://[\w@.:-]*)?(?:(?:/mnt)?/[a-z]|[A-Za-z]:|[\\/]{2}wsl[\w.$]*[\\/]+[\w.-]+)?[\\/]{1,2}(?:home|Users|Volumes|root)[\\/]{1,2}|(?i:(?:[a-z]:|(?:/mnt)?/[a-z])[\\/]{1,2}users[\\/]{1,2})|\bprojects[\\/]{1,2}(?:[A-Za-z]-)?-(?:(?i:home|users)-|root-))([\pL\w.][\pL\w.-]*)'''
 filter = '''
 attributes["path"] == ".betterleaks.toml"
 || lower(finding.secret) in ["username", "you", "your-name", "yourname", "me", "name", "example", "alice", "bob", "runner", "node", "vscode", "linuxbrew", "public", "shared"]
@@ -24,11 +24,11 @@ see /home/maria/notes.md
 open "/Users/maria/Desktop/a.png"
 C:\Users\maria\notes and C:\\Users\\maria
 C:/Users/maria/notes
-/mnt/c/Users/maria and /c/Users/maria and c:\users\maria
+/mnt/c/Users/maria and /c/Users/maria and c:\users\maria and /mnt/c/users/maria
 \\wsl$\Ubuntu\home\maria
 /Volumes/maria/backup
 '''
-expect = [{ secret = "maria" }, { secret = "maria" }, { secret = "maria" }, { secret = "maria" }, { secret = "maria" }, { secret = "maria" }, { secret = "maria" }, { secret = "maria" }, { secret = "maria" }, { secret = "maria" }]
+expect = [{ secret = "maria" }, { secret = "maria" }, { secret = "maria" }, { secret = "maria" }, { secret = "maria" }, { secret = "maria" }, { secret = "maria" }, { secret = "maria" }, { secret = "maria" }, { secret = "maria" }, { secret = "maria" }]
 
 [[rules.tests]]
 name = "inside addresses, logs and names with accents"
@@ -42,10 +42,10 @@ expect = [{ secret = "maria" }, { secret = "maria" }, { secret = "maria" }, { se
 [[rules.tests]]
 name = "a log folder that spells out the path, and the home of a cloud container"
 input = '''
-~/.claude/projects/-home-maria-shop/log.jsonl
+~/.claude/projects/-home-maria-shop/log.jsonl and /root/.claude/projects/-root-shop/log.jsonl
 /home/user/client-project/plan.md and /root/client-project
 '''
-expect = [{ secret = "maria-shop" }, { secret = "user" }, { secret = "client-project" }]
+expect = [{ secret = "maria-shop" }, { secret = "shop" }, { secret = "user" }, { secret = "client-project" }]
 
 [[rules.tests]]
 name = "generic paths and web addresses"
@@ -63,7 +63,7 @@ description = "A link that only opens for its owner, or that shares a private pa
 regex = '''(?i)(?:claude\.ai/(?:code/)?(?:chat|projects?|share|session|artifacts?|public|routines)[/_]|(?:chatgpt|chat\.openai)\.com/(?:c|g|share|codex)/|gemini\.google\.com/(?:app|share)/|(?:docs|drive|sheets|slides|mail|calendar|meet)\.google\.com/|notion\.(?:so|com)/[^\s)]*[0-9a-f]{32}|[\w-]+\.notion\.site/|[\w-]+\.slack\.com/(?:archives|files|client)/|linear\.app/[\w-]+/(?:issue|project|document|view)/|[\w-]+\.atlassian\.net/|[\w-]+\.sharepoint\.com/|trello\.com/[bc]/|loom\.com/share/|miro\.com/app/|figma\.com/(?:design|file|board|proto|make|slides)/|dropbox\.com/(?:s|scl|home)/|[\w.-]+\.ts\.net\b|(?:://|@)(?:10\.\d+|192\.168|172\.(?:1[6-9]|2\d|3[01])|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7]))\.\d+\.\d+)[^\s)>\]"'`]*'''
 filter = '''
 attributes["path"] == ".betterleaks.toml"
-|| containsAny(finding.secret, ["<", "{", "...", "your-"])
+|| matchesAny(finding.secret, [`[/_](?:[<{]|\.\.\.)`, `^your-`])
 '''
 
 [[rules.tests]]
@@ -74,8 +74,9 @@ https://docs.google.com/document/d/0example/edit
 https://acme.slack.com/archives/C000/p000
 http://laptop.tail0.ts.net:3000/a
 http://192.168.1.20:8080
+<td>https://docs.google.com/document/d/1example/edit</td> and https://claude.ai/code/session_1example...
 '''
-expect = [{ secret = "claude.ai/code/session_0example" }, { secret = "docs.google.com/document/d/0example/edit" }, { secret = "acme.slack.com/archives/C000/p000" }, { secret = "laptop.tail0.ts.net:3000/a" }, { secret = "://192.168.1.20:8080" }]
+expect = [{ secret = "claude.ai/code/session_0example" }, { secret = "docs.google.com/document/d/0example/edit" }, { secret = "acme.slack.com/archives/C000/p000" }, { secret = "laptop.tail0.ts.net:3000/a" }, { secret = "://192.168.1.20:8080" }, { secret = "docs.google.com/document/d/1example/edit</td" }, { secret = "claude.ai/code/session_1example..." }]
 
 [[rules.tests]]
 name = "public pages and placeholders"
@@ -108,7 +109,7 @@ attributes["path"] == ".betterleaks.toml"
   "owner/repo",
   "user/repo",
 ]
-|| startsWithAny(lower(finding.secret), ["apps/", "features/", "login/", "marketplace/", "orgs/", "security/", "settings/", "sponsors/", "topics/", "your-"])
+|| startsWithAny(lower(finding.secret), ["apps/", "features/", "login/", "marketplace/", "orgs/", "security/", "settings/", "sponsors/", "topics/", "your-org/"])
 '''
 
 [[rules.tests]]
