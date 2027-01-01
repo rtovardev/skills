@@ -1,0 +1,23 @@
+# Second net for pushes made without the hook. By now the text is public, so the hook is what prevents a leak.
+name: private-data
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - run: pip install betterleaks-cli==2.0.3
+      - name: Files and commit messages
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: betterleaks git . -c .betterleaks.toml --revision="$BASE..$HEAD" --include=commit-messages,merges --no-allow-signatures --redact --no-banner
+      - name: Title and description
+        if: always()
+        run: jq -r '.pull_request | .title, .body // ""' "$GITHUB_EVENT_PATH" | betterleaks stdin -c .betterleaks.toml --no-allow-signatures --redact --no-banner
