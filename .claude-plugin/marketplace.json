@@ -6,7 +6,7 @@
     {
       "name": "rtovar-skills",
       "source": "./",
-      "version": "0.8.2",
+      "version": "0.8.3",
       "description": "Self-contained agent skills across three domains — wiki, productivity, and git: set up and tend a personal wiki, align and finish long tasks, recap sessions honestly, research decisions, and isolate or ship Git work safely.",
       "category": "productivity",
       "keywords": ["skills", "wiki", "productivity", "git", "research", "brief", "audit"]

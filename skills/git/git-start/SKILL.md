@@ -21,16 +21,17 @@ git fetch origin
 git symbolic-ref --short refs/remotes/origin/HEAD
 ```
 
-If no `origin` remote exists, `origin/HEAD` is unset, or the network is offline, note it and resolve the local default branch (`main`/`master`) as the base.
+If `origin/HEAD` is unset, use `origin/main` or `origin/master`. If there is no `origin` remote or the network is offline, note it and use the local default branch as the base.
 
-**Done when** you know whether you are already in a linked worktree (`--git-dir` differs from `--git-common-dir` and `--show-superproject-working-tree` is empty), which branch is checked out, what the default base branch is, and whether uncommitted files exist.
+**Done when** you know whether you are in a linked worktree (`--git-dir` differs from `--git-common-dir` and `--show-superproject-working-tree` is empty) or a normal clone, whether that checkout was set aside for this task, which branch is checked out, what the default base branch is, and whether uncommitted files exist.
 
 ## 2. Preserve others' work
 
 Treat every pre-existing modified, staged, or untracked file as another task's or person's work:
 
 - Keep those files untouched: never revert, reset, discard, overwrite, or `git stash` them to clear the tree.
-- If the checkout is dirty and is not already a dedicated worktree for this task, isolate in a new worktree rather than editing beside unrelated changes.
+- If the checkout is dirty and was not set aside for this task, isolate in a new worktree rather than editing beside unrelated changes.
+- If you stay in a dirty checkout and the task needs a file that already has changes you cannot tie to this task, ask before editing it.
 
 **Done when** no pre-existing change is altered or displaced.
 
@@ -38,8 +39,11 @@ Treat every pre-existing modified, staged, or untracked file as another task's o
 
 Pick the first case that applies:
 
-1. **Already in a linked worktree assigned to this task** (on a non-default branch): stay there, verify `git branch --show-current`, and move on to the task.
-2. **Repo rules explicitly allow direct edits on the default branch** for this kind of change (for example, a small note in a personal wiki) **and** the working tree is clean: follow the repo rule.
+1. **Repo rules explicitly allow direct edits on the default branch** for this kind of change (for example, a small note in a personal wiki), the working tree is clean, **and** you were not given a branch for this task: follow the repo rule.
+2. **This checkout was set aside for this task** by the user, the harness, or the repo's rules: a linked worktree, a clone made for this session, as in a cloud container, or a checkout or branch the user told you to use. Do not add another worktree, unless another agent is working in this one: then use case 4. An open folder or a non-default branch is not enough: either may hold someone else's work.
+   - On this task's branch: stay.
+   - On any other branch or a detached `HEAD`: switch in place to the branch you were given if it exists locally or on `origin`. If not, create it with that name or `<type>/<task-slug>`: `git switch --no-track -c <branch> origin/<default-branch>`, or from `HEAD` when detached.
+   - If Git refuses because of uncommitted changes, leave them alone and put that branch in a new worktree.
 3. **Harness provides a native worktree tool** and isolation was requested: use the native tool so the harness tracks the workspace.
 4. **Otherwise**, create a dedicated worktree from the latest remote default branch (`origin/<default>`, or local `<default>` when offline/no remote) in a sibling or gitignored folder so it can never be committed by accident. Use `--no-track` so the new branch never tracks `origin/<default-branch>`:
 
@@ -47,10 +51,11 @@ Pick the first case that applies:
 git worktree add --no-track <worktrees-dir>/<task-slug> -b <type>/<task-slug> origin/<default-branch>
 ```
 
-Enter the new worktree (and in stateless shells, target that path explicitly on every later command) and confirm:
+Enter the new worktree (and in stateless shells, target that path explicitly on every later command).
+
+In every case, confirm where you ended up:
 
 ```sh
-cd <worktrees-dir>/<task-slug>
 git branch --show-current
 git status --short
 ```
