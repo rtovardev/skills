@@ -47,7 +47,7 @@ align (BRIEF.md) → /finish (execute & verify) → recap-session (state, read &
 ## Safe Git guardrails
 
 - **`git-start`** runs before the first edit in a Git repo: fetches, checks status and worktrees, preserves unrelated uncommitted work, and isolates edits on a branch or worktree while honoring repo rules.
-- **`git-ship`** runs when committing or pushing: reviews the full diff for scope and safety, runs the repo's checks, commits only reviewed files, and verifies the commit SHA reached the remote — without ever granting permission to commit, push, or merge.
+- **`git-ship`** runs when committing or pushing: reviews everything the push would publish (the diff, earlier unpushed commits, and their messages) for scope and safety, runs the repo's checks, commits only reviewed files, and verifies the commit SHA reached the remote — without ever granting permission to commit, push, or merge.
 
 ## Code vs. everything else
 
@@ -118,7 +118,7 @@ Type `/align` before your next long task. In Codex, write `$` instead of `/`.
 **Model-invoked**
 
 - **[git-start](skills/git/git-start/SKILL.md)**: Prepare a safe Git branch or worktree before editing files, preserving other uncommitted changes and honoring repo rules.
-- **[git-ship](skills/git/git-ship/SKILL.md)**: Review the full diff, run repo checks, commit, and verify a Git push reached the remote, honoring repo rules and approval gates.
+- **[git-ship](skills/git/git-ship/SKILL.md)**: Review everything a push would publish, run repo checks, commit, and verify a Git push reached the remote, honoring repo rules and approval gates.
 
 > **Privacy & requirements (`tend-skills`):** Its audit script requires Python 3.9+, reads only your local Claude Code and Codex logs, and sends nothing over the network. Searching [skills.sh](https://skills.sh/) sends only the general terms your agent searches for.
 
@@ -129,7 +129,7 @@ Nueve skills autocontenidas en tres dominios —**wiki**, **productividad** y **
 - **Tu wiki personal (`wiki/`):** `/wiki` crea tu carpeta de contexto y memoria desde cero, recomienda e instala solo las skills que apruebes, adopta notas existentes o poda una wiki activa; `document-work` guarda lo que vale la pena.
 - **Trabajo largo (`productivity/`):** `align` acuerda el encargo en rondas por frontera y lo deja en `BRIEF.md`, `/finish` lo ejecuta y verifica, y `recap-session` te entrega estado real, lectura realista, decisiones y sugerencias.
 - **Investigar y cuidar tus skills (`productivity/`):** `web-research` investiga decisiones con fuentes verificables; `/tend-skills` audita tus skills contra tu uso real.
-- **Git sin sustos (`git/`):** `git-start` aísla tu trabajo en rama o worktree antes de editar sin tocar cambios ajenos; `git-ship` revisa el diff completo, corre los checks del repo, hace commit y verifica que el push llegó al remoto, siempre respetando las reglas y permisos del repo.
+- **Git sin sustos (`git/`):** `git-start` aísla tu trabajo en rama o worktree antes de editar sin tocar cambios ajenos; `git-ship` revisa todo lo que el push va a publicar, también los commits anteriores y sus mensajes, corre los checks del repo, hace commit y verifica que el push llegó al remoto, siempre respetando las reglas y permisos del repo.
 
 ¿Dudas, ideas o algo no funcionó? [Abre un issue](https://github.com/rtovardev/skills/issues/new/choose) en español o en inglés, o escríbeme por [LinkedIn](https://www.linkedin.com/in/ricardotovar-ai).
 
