@@ -1,0 +1,40 @@
+#!/bin/sh
+# Stops a push that carries keys, local paths or private links, in files, commit messages, tags or names.
+# Turn it on once per clone: git config core.hooksPath "$(git rev-parse --path-format=absolute --git-common-dir)/../.githooks"
+if ! command -v betterleaks >/dev/null 2>&1; then
+  echo "pre-push: nothing was pushed, because betterleaks is missing. Install it with: pipx install betterleaks-cli==2.0.3" >&2
+  exit 1
+fi
+
+hooks=$(cd "$(dirname "$0")" && pwd) || exit 1
+cd "$(git rev-parse --show-toplevel)" || exit 1
+# A branch older than this check has no rules of its own, so it uses the ones next to the hook.
+config=.betterleaks.toml
+[ -f "$config" ] || config=$hooks/../.betterleaks.toml
+
+work=$(mktemp -d) || exit 1
+trap 'rm -rf "$work"' EXIT
+
+while read -r _ local_sha remote_ref _; do
+  case $local_sha in *[!0]*) ;; *) continue ;; esac
+  echo "$remote_ref" >>"$work/text"
+  git rev-list "$local_sha" --not --remotes="$1" >>"$work/commits" || exit 1
+  if [ "$(git cat-file -t "$local_sha")" = tag ]; then
+    git cat-file tag "$local_sha" >>"$work/text" || exit 1
+  fi
+done
+[ -f "$work/text" ] || exit 0
+
+scan() { betterleaks "$@" --config "$config" --no-allow-signatures --redact --no-banner; }
+
+status=0
+if [ -s "$work/commits" ]; then
+  git -c core.quotePath=false log --no-walk --stdin --name-only --diff-filter=d --format= \
+    <"$work/commits" >>"$work/text" || exit 1
+  scan git . --commit-list-file="$work/commits" --include=commit-messages,merges --allow-external-objects || status=1
+fi
+scan stdin <"$work/text" || status=1
+[ "$status" = 0 ] && exit 0
+
+echo "pre-push: nothing was pushed. Fix the commits above; a later commit that deletes the line still publishes it." >&2
+exit 1

@@ -1,0 +1,134 @@
+title = "What must not reach this public repository"
+minVersion = "v2.0.3"
+
+# The built-in rules find keys and tokens. The three rules below find what only this repository cares about.
+# This file is public too: never add the name of a client, a person or a private project.
+# Each [[rules.tests]] entry is run by `betterleaks config check .betterleaks.toml`.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "local-path"
+description = "A path from someone's computer. Write ~/, a relative path, or a placeholder such as /home/you."
+regex = '''(?:(?:^|[^\pL\w.~/\\-]|\\[nrt])(?:(?:file|ssh|sftp|vscode)://[\w@.:-]*)?(?:(?:/mnt)?/[a-z]|[A-Za-z]:|[\\/]{2}wsl[\w.$]*[\\/]+[\w.-]+)?[\\/]{1,2}(?:home|Users|Volumes|root)[\\/]{1,2}|(?i:[a-z]:[\\/]{1,2}users[\\/]{1,2})|\bprojects[\\/]{1,2}(?:[A-Za-z]-)?-(?:home|Users)-)([\pL\w.][\pL\w.-]*)'''
+filter = '''
+attributes["path"] == ".betterleaks.toml"
+|| lower(finding.secret) in ["username", "you", "your-name", "yourname", "me", "name", "example", "alice", "bob", "runner", "node", "vscode", "linuxbrew", "public", "shared"]
+|| matchesAny(finding.secret, [`^\.`, `\.(?:html?|md|[jt]sx?|php)$`])
+'''
+
+[[rules.tests]]
+name = "Linux, macOS, Windows and WSL"
+input = '''
+see /home/maria/notes.md
+open "/Users/maria/Desktop/a.png"
+C:\Users\maria\notes and C:\\Users\\maria
+C:/Users/maria/notes
+/mnt/c/Users/maria and /c/Users/maria and c:\users\maria
+\\wsl$\Ubuntu\home\maria
+/Volumes/maria/backup
+'''
+expect = [{ secret = "maria" }, { secret = "maria" }, { secret = "maria" }, { secret = "maria" }, { secret = "maria" }, { secret = "maria" }, { secret = "maria" }, { secret = "maria" }, { secret = "maria" }, { secret = "maria" }]
+
+[[rules.tests]]
+name = "inside addresses, logs and names with accents"
+input = '''
+file:///home/maria/a.html and ssh://maria@box/home/maria/x and vscode://file/Users/maria/x
+{"text":"run\n/home/maria/x"}
+C:\Users\Íñigo\notes
+'''
+expect = [{ secret = "maria" }, { secret = "maria" }, { secret = "maria" }, { secret = "maria" }, { secret = "Íñigo" }]
+
+[[rules.tests]]
+name = "a log folder that spells out the path, and the home of a cloud container"
+input = '''
+~/.claude/projects/-home-maria-shop/log.jsonl
+/home/user/client-project/plan.md and /root/client-project
+'''
+expect = [{ secret = "maria-shop" }, { secret = "user" }, { secret = "client-project" }]
+
+[[rules.tests]]
+name = "generic paths and web addresses"
+input = '''
+~/.claude/skills and ./home/page.md and /home/you/project
+/home/<you>/notes, /home/$USER/notes, C:\Users\you
+https://example.com/home/news and src/users/list.py
+/root/.claude/settings.json, GET /users/list and [Home](/home/index.html)
+'''
+expect = []
+
+[[rules]]
+id = "private-link"
+description = "A link that only opens for its owner, or that shares a private page. Describe what it says instead."
+regex = '''(?i)(?:claude\.ai/(?:code/)?(?:chat|projects?|share|session|artifacts?|public|routines)[/_]|(?:chatgpt|chat\.openai)\.com/(?:c|g|share|codex)/|gemini\.google\.com/(?:app|share)/|(?:docs|drive|sheets|slides|mail|calendar|meet)\.google\.com/|notion\.(?:so|com)/[^\s)]*[0-9a-f]{32}|[\w-]+\.notion\.site/|[\w-]+\.slack\.com/(?:archives|files|client)/|linear\.app/[\w-]+/(?:issue|project|document|view)/|[\w-]+\.atlassian\.net/|[\w-]+\.sharepoint\.com/|trello\.com/[bc]/|loom\.com/share/|miro\.com/app/|figma\.com/(?:design|file|board|proto|make|slides)/|dropbox\.com/(?:s|scl|home)/|[\w.-]+\.ts\.net\b|(?:://|@)(?:10\.\d+|192\.168|172\.(?:1[6-9]|2\d|3[01])|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7]))\.\d+\.\d+)[^\s)>\]"'`]*'''
+filter = '''
+attributes["path"] == ".betterleaks.toml"
+|| containsAny(finding.secret, ["<", "{", "...", "your-"])
+'''
+
+[[rules.tests]]
+name = "sessions, documents, chats and home networks"
+input = '''
+Claude-Session: https://claude.ai/code/session_0example
+https://docs.google.com/document/d/0example/edit
+https://acme.slack.com/archives/C000/p000
+http://laptop.tail0.ts.net:3000/a
+http://192.168.1.20:8080
+'''
+expect = [{ secret = "claude.ai/code/session_0example" }, { secret = "docs.google.com/document/d/0example/edit" }, { secret = "acme.slack.com/archives/C000/p000" }, { secret = "laptop.tail0.ts.net:3000/a" }, { secret = "://192.168.1.20:8080" }]
+
+[[rules.tests]]
+name = "public pages and placeholders"
+input = '''
+https://claude.ai/code and https://claude.com/claude-code
+https://www.notion.so/help and http://localhost:3000
+https://www.figma.com/community
+https://docs.google.com/document/d/<ID>/edit and https://your-domain.atlassian.net/browse/A-1
+'''
+expect = []
+
+[[rules]]
+id = "unlisted-github-repo"
+description = "A GitHub repository missing from the public list in .betterleaks.toml. If anyone can open it, add it there; if not, remove it."
+regex = '''(?i)(?:^|[^\w.-])(?:(?:(?:www\.|gist\.|raw\.|codeload\.)?github(?:usercontent)?\.com[/:]|api\.github\.com/repos/)([\w-]+/[\w.-]*\w)|gist\.github\.com/([0-9a-f]{20,})|([\w-]+/[\w.-]+)#\d+\b|(?:repo clone|skills(?:@[\w.]+)? add|--repo)[ =]([\w-]+/[\w.-]*\w)(?:\s|$)|(rtovardev/[\w.-]*\w))'''
+filter = '''
+attributes["path"] == ".betterleaks.toml"
+|| lower(trimSuffix(finding.secret, ".git")) in [
+  "rtovardev/skills",
+  "mattpocock/skills",
+  "karpathy/442a6bf555914893e9891c11519de94f",
+  "actions/checkout",
+  "actions/setup-python",
+  "anthropics/claude-code",
+  "anthropics/skills",
+  "betterleaks/betterleaks",
+  "openai/codex",
+  "vercel-labs/skills",
+  "org/repo",
+  "owner/repo",
+  "user/repo",
+]
+|| startsWithAny(lower(finding.secret), ["apps/", "features/", "login/", "marketplace/", "orgs/", "security/", "settings/", "sponsors/", "topics/", "your-"])
+'''
+
+[[rules.tests]]
+name = "links, clones and short references to an unlisted repository"
+input = '''
+https://github.com/acme/secret-plans/pull/7
+git@github.com:acme/secret-plans.git
+Closes acme/secret-plans#7 and `acme/secret-plans#8`
+npx skills add acme/secret-plans
+see rtovardev/secret-plans
+'''
+expect = [{ secret = "acme/secret-plans" }, { secret = "acme/secret-plans.git" }, { secret = "acme/secret-plans" }, { secret = "acme/secret-plans" }, { secret = "acme/secret-plans" }, { secret = "rtovardev/secret-plans" }]
+
+[[rules.tests]]
+name = "listed repositories, profiles and GitHub pages"
+input = '''
+https://github.com/rtovardev/skills/issues/new/choose and https://github.com/mattpocock/skills.git
+https://github.com/rtovardev and https://github.com/settings/tokens
+npx skills@latest add rtovardev/skills -s align
+https://docs.github.com/en/actions and git add src/main.py
+Closes #7, actions/checkout@v6, and/or
+'''
+expect = []
